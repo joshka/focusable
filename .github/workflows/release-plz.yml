@@ -5,6 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions: {}
+
 jobs:
   release:
     name: Release-plz release
@@ -17,7 +19,7 @@ jobs:
     steps:
       - &checkout
         name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -25,11 +27,14 @@ jobs:
         name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
       - name: Run release-plz (release)
-        uses: release-plz/action@v0.5
+        uses: release-plz/action@v0.5.149
         with:
           command: release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Crates released together depend on each other's new versions, which are always newer than
+          # the minimum age in .cargo/config.toml.
+          CARGO_RESOLVER_INCOMPATIBLE_PUBLISH_AGE: allow
 
   release_pr:
     name: Release-plz PR
@@ -45,7 +50,7 @@ jobs:
       - *checkout
       - *install-rust
       - name: Run release-plz (release-pr)
-        uses: release-plz/action@v0.5
+        uses: release-plz/action@v0.5.149
         with:
           command: release-pr
         env:
