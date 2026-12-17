@@ -4,44 +4,46 @@
 version: 'v0.0.3'
 workflows:
     '.github/workflows/ci.yml':
-        - 'actions/checkout@v4.4.0'
-        - 'clechasseur/rs-clippy-check@v3.0.6'
-        - 'codecov/codecov-action@v4.6.0'
+        - 'actions/checkout@v7.0.1'
+        - 'clechasseur/rs-clippy-check@v6.1.2'
+        - 'codecov/codecov-action@v7.1.1'
         - 'dtolnay/rust-toolchain@master'
         - 'dtolnay/rust-toolchain@nightly'
         - 'dtolnay/rust-toolchain@stable'
         - 'swatinem/rust-cache@v2.9.3'
-        - 'taiki-e/install-action@v2.90.12'
+        - 'taiki-e/install-action@v2.90.18'
     '.github/workflows/release-plz.yml':
         - 'actions/checkout@v7.0.1'
         - 'dtolnay/rust-toolchain@stable'
         - 'release-plz/action@v0.5.149'
 dependencies:
-    'actions/checkout@v4.4.0':
-        ref: 'v4.4.0'
-        commit: 'sha1-11d5960a326750d5838078e36cf38b85af677262'
-        owner_id: 44036562
-        repo_id: 197814629
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd':
+        ref: 'v8.0.0'
+        commit: 'sha1-ed597411d8f924073f98dfc5c65a23a2325f34cd'
+        owner_id: 44036562
+        repo_id: 205262760
     'cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536':
         ref: 'v1.29.0'
         commit: 'sha1-4d49f1d1ac88532b821c23d8f99c7ead3753d536'
         owner_id: 110581826
         repo_id: 321270638
-    'clechasseur/rs-clippy-check@v3.0.6':
-        ref: 'v3.0.6'
-        commit: 'sha1-50a0fd6f2f1a33307d603ee50d91eadbb2561120'
+    'clechasseur/rs-clippy-check@v6.1.2':
+        ref: 'v6.1.2'
+        commit: 'sha1-1f566b8b39778a3778838ac8350a1c1effd7b91c'
         owner_id: 1435551
         repo_id: 658170910
-    'codecov/codecov-action@v4.6.0':
-        ref: 'v4.6.0'
-        commit: 'sha1-b9fd7d16f6d7d1b5d2bec1a2887e65ceed900238'
+    'codecov/codecov-action@v7.1.1':
+        ref: 'v7.1.1'
+        commit: 'sha1-303a32d7a59b442fa8d48b6a1cc6825c09c847a5'
         owner_id: 8226205
         repo_id: 200299178
+        uses:
+            - 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd'
     'dtolnay/rust-toolchain@master':
         ref: 'master'
         commit: 'sha1-d915a31d3cb64096b97269d1c7dd6373c82e7d31'
@@ -81,8 +83,8 @@ dependencies:
         commit: 'sha1-43dc658ea8a4fa76c68a84c0acd17c34169b6e2a'
         owner_id: 43724913
         repo_id: 442947557
-    'taiki-e/install-action@v2.90.12':
-        ref: 'v2.90.12'
-        commit: 'sha1-43dc658ea8a4fa76c68a84c0acd17c34169b6e2a'
+    'taiki-e/install-action@v2.90.18':
+        ref: 'v2.90.18'
+        commit: 'sha1-ddbdb3c12fbe943b2930a6348dda5ca57d70454f'
         owner_id: 43724913
         repo_id: 442947557
