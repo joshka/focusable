@@ -128,7 +128,6 @@ jobs:
       - uses: codecov/codecov-action@v7.1.1
         with:
           fail_ci_if_error: true
-          # Dependabot PRs need this set as a Dependabot secret too.
           token: ${{ secrets.CODECOV_TOKEN }}
           env_vars: OS,RUST
 
