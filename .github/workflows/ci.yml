@@ -79,7 +79,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        # Renovate waits for every job before merging, and macOS jobs may never start.
+        os: ${{ fromJSON(github.event.pull_request.user.login == 'renovate[bot]' && '["ubuntu-latest", "windows-latest"]' || '["ubuntu-latest", "macos-latest", "windows-latest"]') }}
         toolchain: [stable]
         include:
           # Beta gives early warning of changes that break the tests.
