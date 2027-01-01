@@ -120,13 +120,13 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@v2.91.5
+      - uses: taiki-e/install-action@v2.91.8
         with:
           tool: cargo-llvm-cov
       - uses: Swatinem/rust-cache@v2.9.3
       - run: cargo llvm-cov --locked --all-features --lcov --output-path lcov.info
       - run: echo "RUST=$(rustc --version)" >> "$GITHUB_ENV"
-      - uses: codecov/codecov-action@v7.1.1
+      - uses: codecov/codecov-action@v7.2.0
         with:
           fail_ci_if_error: true
           token: ${{ secrets.CODECOV_TOKEN }}
